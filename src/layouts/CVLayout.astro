@@ -1,5 +1,5 @@
 ---
-import '../styles/global.css';
+import BaseLayout from './BaseLayout.astro';
 import MobileNav from '../components/MobileNav.astro';
 import Sidebar from '../components/Sidebar.astro';
 import { NAV_ITEMS } from '../config/navigation';
@@ -14,73 +14,39 @@ const pageTitle = frontmatter.name;
 const ogTitle = `${frontmatter.name} — ${frontmatter.headline}`;
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={frontmatter.metaDescription} />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f8f6" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0d0f" />
-    <meta name="generator" content={Astro.generator} />
-    <meta property="og:title" content={ogTitle} />
-    <meta property="og:description" content={frontmatter.metaDescription} />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{pageTitle}</title>
-    <script is:inline>
-      (() => {
-        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-        if (window.location.hash) {
-          history.replaceState(null, '', window.location.pathname + window.location.search);
-          window.scrollTo(0, 0);
-        }
+<BaseLayout
+  title={pageTitle}
+  ogTitle={ogTitle}
+  description={frontmatter.metaDescription}
+  resetScroll={true}
+>
+  <button type="button" class="skip-link" data-nav-target="main-content">
+    Skip to main content
+  </button>
 
-        let stored = null;
-        try {
-          stored = localStorage.getItem('theme');
-        } catch {}
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', theme);
+  <div class="shell">
+    <Sidebar
+      name={frontmatter.name}
+      headline={frontmatter.headline}
+      photo={frontmatter.photo}
+      contacts={frontmatter.contacts}
+      navItems={NAV_ITEMS}
+    />
 
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.documentElement.classList.add('js-motion');
-        }
-      })();
-    </script>
-  </head>
-  <body>
-    <button type="button" class="skip-link" data-nav-target="main-content">
-      Skip to main content
-    </button>
+    <MobileNav navItems={NAV_ITEMS} />
 
-    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+    <main id="main-content" class="content" tabindex="-1">
+      <div class="cv-mdx">
+        <slot />
+      </div>
+    </main>
+  </div>
 
-    <div class="shell">
-      <Sidebar
-        name={frontmatter.name}
-        headline={frontmatter.headline}
-        photo={frontmatter.photo}
-        contacts={frontmatter.contacts}
-        navItems={NAV_ITEMS}
-      />
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
 
-      <MobileNav navItems={NAV_ITEMS} />
-
-      <main id="main-content" class="content" tabindex="-1">
-        <div class="cv-mdx">
-          <slot />
-        </div>
-      </main>
-    </div>
-
-    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
-
-    <script>
-      import '../scripts/main';
-    </script>
-  </body>
-</html>
+  <script>
+    import '../scripts/main';
+  </script>
+</BaseLayout>
