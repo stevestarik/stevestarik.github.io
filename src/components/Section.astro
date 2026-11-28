@@ -1,0 +1,20 @@
+---
+interface Props {
+  id: string;
+  index?: string;
+  title: string;
+}
+
+const { id, index, title } = Astro.props;
+---
+
+<section id={id} class="cv-section" data-section={id} aria-labelledby={`${id}-heading`} data-reveal>
+  <header class="cv-section__header">
+    {index && <span class="cv-section__index" aria-hidden="true">{index}</span>}
+    <h2 id={`${id}-heading`} class="cv-section__title">{title}</h2>
+    <span class="cv-section__rule" aria-hidden="true" />
+  </header>
+  <div class="cv-section__content">
+    <slot />
+  </div>
+</section>

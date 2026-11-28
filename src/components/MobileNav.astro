@@ -1,0 +1,24 @@
+---
+import type { NavItem } from '../types/cv';
+
+interface Props {
+  navItems: readonly NavItem[];
+}
+
+const { navItems } = Astro.props;
+---
+
+<nav class="mobile-nav" aria-label="CV sections">
+  {
+    navItems.map((item, idx) => (
+      <button
+        type="button"
+        class:list={['mobile-nav__link', { 'is-active': idx === 0 }]}
+        data-nav-target={item.id}
+        aria-current={idx === 0 ? 'location' : undefined}
+      >
+        {item.label}
+      </button>
+    ))
+  }
+</nav>
