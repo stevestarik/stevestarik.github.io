@@ -2,7 +2,7 @@ import type { Theme } from '../types/cv';
 
 const STORAGE_KEY = 'theme';
 const VIEW_TRANSITION_MS = 650;
-const FALLBACK_FADE_MS = 520;
+const FALLBACK_FADE_MS = 400;
 
 function persistTheme(theme: Theme): void {
   try {
@@ -10,6 +10,13 @@ function persistTheme(theme: Theme): void {
   } catch {
     return;
   }
+}
+
+function shouldUseViewTransition(): boolean {
+  return (
+    typeof document.startViewTransition === 'function' &&
+    window.matchMedia('(min-width: 901px) and (pointer: fine)').matches
+  );
 }
 
 export function initThemeToggle(): void {
@@ -37,7 +44,7 @@ export function initThemeToggle(): void {
   themeBtn.addEventListener('click', () => {
     const next: Theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
 
-    if (typeof document.startViewTransition === 'function') {
+    if (shouldUseViewTransition()) {
       const rect = themeBtn.getBoundingClientRect();
       const x = rect.left + rect.width / 2;
       const y = rect.top + rect.height / 2;
