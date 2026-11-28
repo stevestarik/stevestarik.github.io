@@ -30,8 +30,10 @@ An ultra-fast, minimalist two-column sidebar CV website built with [Astro](https
 │   ├── config/
 │   │   └── navigation.ts
 │   ├── layouts/
+│   │   ├── BaseLayout.astro
 │   │   └── CVLayout.astro
 │   ├── pages/
+│   │   ├── 404.astro
 │   │   └── index.mdx          # Complete CV content in MDX
 │   ├── scripts/
 │   │   ├── clipboard.ts
