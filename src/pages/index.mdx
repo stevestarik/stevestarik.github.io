@@ -1,0 +1,144 @@
+---
+layout: ../layouts/CVLayout.astro
+name: Steve Starik
+headline: DevOps & Infrastructure Engineer
+metaDescription: CV of Steve Starik — DevOps & Infrastructure Engineer with 4.5+ years of experience in Israeli Military Intelligence, specializing in high-scale distributed systems, GitOps, DevSecOps, and AI-driven automation.
+photo:
+  alt: Steve Starik
+contacts:
+  - label: LinkedIn
+    href: https://www.linkedin.com/in/stevestarik
+    external: true
+    copyValue: https://www.linkedin.com/in/stevestarik
+    icon: linkedin
+---
+
+import Section from '../components/Section.astro';
+import Entry from '../components/Entry.astro';
+import Skills from '../components/Skills.astro';
+import SkillRow from '../components/SkillRow.astro';
+
+<Section id="summary" index="01" title="Summary">
+
+DevOps & Infrastructure Engineer with 4.5+ years of experience in Israeli Military Intelligence, specializing in high-scale distributed systems and complex On-Premises environments. Spearheaded a critical cross-team POC adopted as the official division-wide standard, building end-to-end data streaming pipelines that tripled (3x) system throughput. Combines strong expertise in GitOps, DevSecOps, and AI-driven automation to accelerate engineering delivery at scale.
+
+</Section>
+
+<Section id="experience" index="02" title="Experience">
+
+<Entry title="Israeli Military Intelligence" subtitle="DevOps Engineer" period="June 2022 – Present">
+
+- **Technical Leadership & Cross-Network Architecture:** Selected as the sole team representative to lead and build an end-to-end, cross-team Proof of Concept (POC) for high-volume data streaming across isolated networks and DMZ environments; adopted as the official division-wide architectural standard while coordinating development alongside senior industry experts and reservists.
+- **High-Scale Data Transfer Infrastructure:** Engineered, integrated, and optimized the complete cross-network data pipeline from the ground up across Enterprise Security Gateways, Apache NiFi, Kafka, and OpenShift (Kubernetes) via Helm—resolving critical infrastructure bottlenecks to triple (3x) overall data traffic and system capacity.
+- **Observability Platform:** Architected a high-throughput log monitoring pipeline on OpenShift clusters to handle massive production streams (later expanded during reserve duty); developed async Python workers with atomic Redis operations and deployed OpenTelemetry Collector (otelcol with OTTL) to stream Syslog events via Kafka to Elasticsearch.
+- **GitOps & Secure CI/CD Pipelines:** Architected declarative CI/CD and GitOps deployment workflows across multi-environment OpenShift (Kubernetes) clusters using GitLab CI/CD, ArgoCD, Helm, and Helmfile. Enforced strict DevSecOps standards by engineering hardened, rootless Docker / Podman container images with SELinux policies, and managing sensitive credentials via Masked Variables and Kubernetes Secrets to ensure zero plaintext secrets in source code.
+- **AI-Driven DevOps & Workflow Automation:** Leveraged AI Agents, MCP (Model Context Protocol) servers, and advanced Prompt Engineering to accelerate Python and Infrastructure as Code (IaC) development; designed automated multi-step orchestration workflows using n8n and LLM integrations to streamline daily engineering operations.
+
+</Entry>
+
+</Section>
+
+<Section id="education" index="03" title="Education">
+
+<Entry
+  title="Computer Science Technician (Grade 13)"
+  subtitle="Hagimnasiya Harealit, Rishon Lezion, Israel"
+  period="September 2021 – June 2022"
+>
+
+**Relevant Coursework:** Data Structures & Algorithms, Systems Programming, Object-Oriented Programming (OOP), Computer Organization & Assembly, Databases, Operating Systems, Software Engineering Fundamentals.
+
+</Entry>
+
+</Section>
+
+<Section id="skills" index="04" title="Skills & Interests">
+
+<Skills>
+  <SkillRow
+    category="Cloud, DevOps & GitOps"
+    items={[
+      'AWS',
+      'Kubernetes',
+      'OpenShift',
+      'ArgoCD',
+      'GitOps',
+      'Helm',
+      'Helmfile',
+      'Docker',
+      'Podman',
+      'GitLab CI/CD',
+      'Infrastructure as Code (IaC)',
+      'Ansible',
+      'Git',
+    ]}
+  />
+  <SkillRow
+    category="AI & Workflow Automation"
+    items={[
+      'AI Agents',
+      'Model Context Protocol (MCP)',
+      'n8n',
+      'LLM Integrations',
+      'Prompt Engineering',
+      'AI-Driven Development',
+    ]}
+  />
+  <SkillRow
+    category="Data & Middleware"
+    items={[
+      'Apache Kafka',
+      'Apache NiFi',
+      'Redis (Atomic Operations)',
+      'IBM MQ',
+      'S3 (Object Storage)',
+    ]}
+  />
+  <SkillRow
+    category="Observability & Telemetry"
+    items={[
+      'OpenTelemetry (otelcol, OTTL)',
+      'ELK Stack (Elasticsearch, Kibana)',
+      'Grafana',
+    ]}
+  />
+  <SkillRow
+    category="Security & Networking"
+    items={[
+      'SELinux',
+      'DMZ Architecture',
+      'Air-Gapped Environments',
+      'Enterprise Security Gateways',
+      'TLS/SSL',
+      'PKI',
+      'Network Security (TCP/IP, HTTP/S)',
+    ]}
+  />
+  <SkillRow
+    category="Programming & Scripting"
+    items={[
+      'Python (Asyncio)',
+      'Bash',
+      'Java',
+      'SQL',
+      'Lua',
+      'Regex',
+      'XSLT',
+      'Jolt',
+    ]}
+  />
+  <SkillRow
+    category="Operating Systems"
+    items={['Linux (RHEL / Ubuntu)', 'Windows Server']}
+  />
+  <SkillRow
+    category="Spoken Languages"
+    items={[
+      'Hebrew (Native)',
+      'English (Professional Proficiency)',
+      'Russian (Native Spoken)',
+    ]}
+  />
+</Skills>
+
+</Section>
