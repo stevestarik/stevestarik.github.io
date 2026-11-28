@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    rect { fill: #141413; }
+    text { fill: #fcfcfb; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #ecece9; }
+      text { fill: #0f1011; }
+    }
+  </style>
+  <rect width="64" height="64" rx="14" />
+  <text
+    x="50%"
+    y="54%"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-size="36"
+    font-weight="600"
+  >S</text>
+</svg>
