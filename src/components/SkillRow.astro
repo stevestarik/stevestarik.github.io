@@ -7,7 +7,7 @@ interface Props {
 const { category, items } = Astro.props;
 ---
 
-<div class="cv-skills__row" data-reveal>
+<div class="cv-skills__row">
   <dt class="cv-skills__category">{category}</dt>
   <dd class="cv-skills__list">
     {items.map((skill) => <span class="cv-skill-tag">{skill}</span>)}

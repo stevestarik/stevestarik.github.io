@@ -1,39 +1,24 @@
-const REVEAL_SELECTOR = '[data-reveal], .cv-entry__body li';
-const STAGGER_STEP_MS = 45;
-const MAX_STAGGER_MS = 220;
+const REVEAL_SELECTOR = '[data-reveal]';
 
 export function initMotion(reducedMotion: boolean): void {
-  const root = document.documentElement;
-  requestAnimationFrame(() => root.classList.add('is-loaded'));
+  if (reducedMotion || !('IntersectionObserver' in window)) return;
 
   const targets = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR));
-  if (targets.length === 0) return;
+  const belowFold = targets.filter((el) => el.getBoundingClientRect().top >= window.innerHeight - 20);
+  if (belowFold.length === 0) return;
 
-  if (reducedMotion || !('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
+  belowFold.forEach((el) => el.classList.add('will-reveal'));
 
   const observer = new IntersectionObserver(
     (entries) => {
-      let batchIndex = 0;
-
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-
-        const el = entry.target as HTMLElement;
-        if (!el.style.getPropertyValue('--reveal-delay')) {
-          const delay = Math.min(batchIndex * STAGGER_STEP_MS, MAX_STAGGER_MS);
-          el.style.setProperty('--reveal-delay', `${delay}ms`);
-        }
-
-        el.classList.add('is-visible');
-        observer.unobserve(el);
-        batchIndex += 1;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+    { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
   );
 
-  targets.forEach((el) => observer.observe(el));
+  belowFold.forEach((el) => observer.observe(el));
 }

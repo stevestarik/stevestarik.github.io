@@ -8,7 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   noindex={true}
 >
   <main class="error-page">
-    <article class="error-card" data-enter style="--enter-delay: 0ms">
+    <article class="error-card">
       <header class="error-card__header">
         <span class="error-card__code">404</span>
         <span class="error-card__label">Not Found</span>
@@ -68,11 +68,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </main>
 
   <script>
-    import { initMotion } from '../scripts/motion';
     import { initThemeToggle } from '../scripts/theme';
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    initMotion(reducedMotion);
     initThemeToggle();
   </script>
 </BaseLayout>

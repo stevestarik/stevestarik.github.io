@@ -79,19 +79,13 @@ html.is-theme-fading *::after {
     stroke 360ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-@keyframes themeIconIn {
+@keyframes pageFadeIn {
   from {
     opacity: 0;
-    transform: rotate(-35deg) scale(0.75);
   }
   to {
     opacity: 1;
-    transform: rotate(0deg) scale(1);
   }
-}
-
-#theme-toggle svg {
-  animation: themeIconIn 320ms var(--ease-out);
 }
 
 *,
@@ -107,6 +101,7 @@ html {
   font-size: 16px;
   line-height: 1.65;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -811,30 +806,20 @@ ul {
   display: none;
 }
 
-.js-motion [data-enter] {
+.shell,
+.error-card {
+  animation: pageFadeIn 340ms var(--ease-out) both;
+}
+
+.will-reveal {
   opacity: 0;
-  transform: translate3d(0, 8px, 0);
+  transform: translate3d(0, 12px, 0);
   transition:
-    opacity 420ms var(--ease-out) var(--enter-delay, 0ms),
-    transform 420ms var(--ease-out) var(--enter-delay, 0ms);
+    opacity 440ms var(--ease-out),
+    transform 440ms var(--ease-out);
 }
 
-.js-motion.is-loaded [data-enter] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-.js-motion [data-reveal],
-.js-motion .cv-entry__body li {
-  opacity: 0;
-  transform: translate3d(0, 10px, 0);
-  transition:
-    opacity 440ms var(--ease-out) var(--reveal-delay, 0ms),
-    transform 440ms var(--ease-out) var(--reveal-delay, 0ms);
-}
-
-.js-motion [data-reveal].is-visible,
-.js-motion .cv-entry__body li.is-visible {
+.will-reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }

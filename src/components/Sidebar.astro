@@ -17,7 +17,7 @@ const { name, headline, photo, contacts, navItems } = Astro.props;
 <aside class="sidebar">
   <div class="sidebar__inner">
     <div class="sidebar__top">
-      <div class="profile" data-enter style="--enter-delay: 0ms">
+      <div class="profile">
         {
           photo && (
             <div class="profile__avatar-wrap">
@@ -42,7 +42,7 @@ const { name, headline, photo, contacts, navItems } = Astro.props;
         </div>
       </div>
 
-      <nav class="side-nav" aria-label="CV sections" data-enter style="--enter-delay: 70ms">
+      <nav class="side-nav" aria-label="CV sections">
         <ul class="side-nav__list">
           {
             navItems.map((item, idx) => (
@@ -64,7 +64,7 @@ const { name, headline, photo, contacts, navItems } = Astro.props;
       </nav>
     </div>
 
-    <div class="sidebar__bottom" data-enter style="--enter-delay: 130ms">
+    <div class="sidebar__bottom">
       <div class="contact-list" aria-label="Contact links">
         {
           contacts.map((contact) => (
